@@ -5,8 +5,8 @@
 </p>
 
 <p align="center">
-  <img src="Media/robotic-hand-front.png" width="49%">
-  <img src="Media/robotic-hand-rear.png" width="49%">
+  <img src="Media/robotic-hand-front.png" height="230">
+  <img src="Media/robotic-hand-rear.png" height="230">
 </p>
 
 ## Project Overview
@@ -41,9 +41,9 @@ OPERA is a tendon-driven robotic hand designed to reproduce sign language gestur
 
 | Folder | Contents |
 |---|---|
-| CAD | SolidWorks models and design iterations |
-| Firmware | ESP32 source code and configuration |
-| Media | CAD renders and project visuals |
+| [CAD](./CAD) | SolidWorks models and design iterations |
+| [Firmware](./Firmware) | ESP32 source code and configuration |
+| [Media](./Media) | CAD renders and project visuals |
 
 ## Development Tools
 
