@@ -1,0 +1,26 @@
+# PlatformIO build files
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# VS Code local settings
+.vscode/
+
+# SolidWorks temporary and backup files
+~$*
+*.tmp
+*.bak
+*.swp
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local environment variables
+.env
+.env.local
