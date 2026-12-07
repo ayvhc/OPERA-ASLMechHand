@@ -1,21 +1,110 @@
-# Five STS3215 servos on an ESP32
-Extract this folder, open it in VS Code (PlatformIO IDE), and click esp32dev > General > Upload and Monitor. Laptop monitor speed is 115200. The servo bus is 1000000 baud.
+# OPERA — Firmware & Control System
 
-Use your working setup: ESP32 TX2 (GPIO17) to adapter TX, RX2 (GPIO16) to adapter RX, and GND to GND. Set both jumpers to A. USB powers the ESP32. The servo pack connects to the adapter. Disconnect servo power before changing cables.
+ESP32-based control system for a tendon-driven robotic hand using five STS3215 serial bus servos.
 
-## Set IDs once
-Keep your working servo as ID 1. For each other factory-ID-1 servo:
-1. Power off the adapter, connect only the servo being configured, then restore servo power.
-2. Press 1 to select its current ID. Press p to check that it replies.
-3. Press i, then its desired ID (2, 3, 4, or 5). Check the prompt and press uppercase Y. Two servos with the same ID can both accept a change, so physically isolate the servo first.
-4. Cycle servo power and press s. Confirm only the new ID replies before labeling the servo. The ESP32 can stay connected to USB.
-5. Repeat with the next servo, starting by pressing 1 again. If a servo already has another ID in the 1-5 range, press s to find it and select that ID before reassignment.
+## Hardware
 
-## Control
-With power disconnected, cable adapter -> servo 1 -> servo 2 -> servo 3 -> servo 4 -> servo 5. Restore power and press s to check IDs 1-5. Cable order is arbitrary.
+- ESP32 Development Board
+- 5 × STS3215 Serial Bus Servos
+- Waveshare Bus Servo Adapter
+- External servo power supply
+- USB connection to computer
 
-Press 1 through 5 to select a servo. Selection does not move it. Press + or - once to jog about 5 degrees, r to read encoder position, p to ping, or f to release the selected servo. To send an absolute target, type a90 and press Enter (whole angles 0-359). Position uses the servo encoder zero. Check usable travel on each finger before attaching tendons. The program only commands motion on +/- or a completed angle and rejects motion if position mode cannot be confirmed.
+## Wiring
 
-Example: press 3, then + to jog servo 3. Press 4, then r to read servo 4. The previous servo keeps its last commanded state.
+| ESP32 | Bus Servo Adapter |
+|---|---|
+| TX2 (GPIO 17) | TX |
+| RX2 (GPIO 16) | RX |
+| GND | GND |
 
-The adapter is rated at 5 A total. Check simultaneous load current and battery capability before moving five loaded fingers together.
+Power the ESP32 through USB and the servos through the external power supply connected to the adapter.
+
+Ensure all components share a common ground.
+
+## Installation
+
+1. Install Visual Studio Code.
+2. Install the PlatformIO IDE extension.
+3. Download or clone this repository.
+4. Open the Firmware folder in PlatformIO.
+5. Connect the ESP32 via USB.
+6. Build and upload the firmware.
+7. Open the serial monitor.
+
+Serial monitor baud rate: 115200
+
+Servo bus baud rate: 1000000
+
+## Servo Configuration
+
+| Servo ID | Finger | Extended | Curled |
+|---|---|---|---|
+| 1 | Thumb | 0° | 242° |
+| 2 | Index | 0° | 359° |
+| 3 | Middle | 0° | 359° |
+| 4 | Ring | 0° | 359° |
+| 5 | Pinky | 0° | 359° |
+
+These angles are commanded servo positions, not finger joint angles.
+
+## Keyboard Controls
+
+| Input | Function |
+|---|---|
+| 1–5 | Select individual servo |
+| Left Arrow | Decrease angle by 40° |
+| Right Arrow | Increase angle by 40° |
+| + | Increase angle by 5° |
+| - | Decrease angle by 5° |
+| 0 | Open all fingers |
+| 9 | Scan servo IDs 1–5 |
+| r | Read current servo position |
+| p | Ping selected servo |
+| x | Release selected servo torque |
+| g90 + Enter | Move selected servo to 90° |
+| n | Assign a new servo ID |
+| ? | Display control instructions |
+
+## Sign Language Control
+
+The following lowercase keys command predefined hand poses:
+
+a, b, d, e, f, i, k, l, s, v, w, y
+
+All five servo position targets are transmitted together using synchronized commands.
+
+These poses are preliminary and may require further mechanical calibration.
+
+## Servo ID Assignment
+
+1. Disconnect servo power.
+2. Connect only the servo being configured.
+3. Restore power.
+4. Select its existing ID.
+5. Press p to verify communication.
+6. Press n.
+7. Enter the desired new ID.
+8. Press uppercase Y to confirm.
+9. Cycle servo power.
+10. Press 9 to verify the new ID.
+
+## Motion Parameters
+
+| Parameter | Value |
+|---|---|
+| Servo speed | 3000 |
+| Servo acceleration | 10 |
+| Coarse adjustment | Approximately 40° |
+| Fine adjustment | Approximately 5° |
+| Encoder resolution | 4096 ticks/revolution |
+
+## Safety & Troubleshooting
+
+- Disconnect servo power before changing wiring.
+- Verify servo IDs before commanding hand poses.
+- Avoid assigning duplicate servo IDs.
+- Calibrate mechanical travel before attaching tendons.
+- Do not force fingers beyond their mechanical limits.
+- Ensure the power supply supports simultaneous servo movement.
+- Press 9 to check communication if a servo does not respond.
